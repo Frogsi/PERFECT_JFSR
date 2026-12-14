@@ -2,7 +2,7 @@
 
 A cosmetic mod for Tekken 8. Hwoarang's **perfect** Just Frame Sky Rocket gets a spark trail (blue, red or purple, on top of the game's own JF spark) and its own shout. Perfect means forward, exactly one frame of neutral, then down-forward + 4.
 
-https://github.com/user-attachments/assets/410880c8-7efe-44a2-b8c9-991fa31c3ffd
+https://github.com/user-attachments/assets/8dc62a5d-c16e-4af8-988a-66117b599c33
 
 ## Download
 
