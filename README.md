@@ -1,17 +1,17 @@
-# ULTIMA JFSR
+# PERFECT JFSR
 
-A cosmetic mod for Tekken 8. Hwoarang's **perfect** Just Frame Sky Rocket gets a blue spark trail and its own shout. Perfect means forward, exactly one frame of neutral, then down-forward + 4.
+A cosmetic mod for Tekken 8. Hwoarang's **perfect** Just Frame Sky Rocket gets a spark trail (blue, red or purple, on top of the game's own JF spark) and its own shout. Perfect means forward, exactly one frame of neutral, then down-forward + 4.
 
-https://github.com/user-attachments/assets/85a7eb84-4100-4c02-8ce6-5096cebe00d6
+https://github.com/user-attachments/assets/410880c8-7efe-44a2-b8c9-991fa31c3ffd
 
 ## Download
 
-Get **`ULTIMA_JFSR.exe`** from the [latest release](https://github.com/Frogsi/ULTIMA_JFSR/releases/latest).
+Get **`PERFECT_JFSR.exe`** from the [latest release](https://github.com/Frogsi/PERFECT_JFSR/releases/latest).
 
 ## Install
 
 1. Close Tekken 8.
-2. Run `ULTIMA_JFSR.exe`. Windows may warn about an unknown app: click **More info**, then **Run anyway**.
+2. Run `PERFECT_JFSR.exe`. Windows shows a blue "Windows protected your PC" box: click **More info**, then **Run anyway**. See [Why Windows warns](#why-windows-warns).
 3. Check the settings:
    - **Perfect JFSR only:** off gives every Just Frame Sky Rocket the effect.
    - **Sound:** the custom shout. The play button lets you hear it first.
@@ -19,7 +19,7 @@ Get **`ULTIMA_JFSR.exe`** from the [latest release](https://github.com/Frogsi/UL
 
 The app finds Tekken 8 in your Steam libraries. If it does not, click **Choose the game folder**.
 
-To change a setting later, open the app and flip the switch. To remove the mod, close Tekken 8, open the app and click **Uninstall**.
+The app updates itself when you open it, and then brings the installed mod up to date. To change a setting later, open the app and flip the switch. To remove the mod, close Tekken 8, open the app and click **Uninstall**.
 
 ## How it works
 
@@ -29,7 +29,7 @@ The app installs four things into your Tekken 8 folder:
 |---|---|---|
 | `xinput1_3.dll` | `Polaris\Binaries\Win64\` | the mod |
 | `JFSRNative.ini` | next to the DLL | the settings from the app |
-| `HwoJFSR_Boost_P\` | `Polaris\Content\Paks\Mods\` | the blue spark trail |
+| `HwoJFSR_Boost_P\` | `Polaris\Content\Paks\Mods\` | the spark trails (blue, red, purple) |
 | `HwoJFSR_Voice_P\` | `Polaris\Content\Paks\Mods\` | the shout |
 
 Tekken 8 loads `xinput1_3.dll` from its own folder before the one in Windows. The mod's DLL passes every controller call on to the Windows DLL, so your controller works as before. It also starts the mod.
@@ -51,8 +51,18 @@ The mod only reads the fight. It changes no move, input or frame data, and nothi
 
 - **The mod:** C++17, built with MinGW-w64. [MinHook](https://github.com/TsudaKageyu/minhook) hooks `ProcessEvent`. The effect and sound play through the game's own Niagara and Wwise functions.
 - **The effect and the shout:** a Niagara system made in Unreal Engine with the [Polaris](https://github.com/a5tronomy/Polaris) project, packed as mod paks.
-- **The app:** [Tauri 2](https://tauri.app) with a Rust back end and a [React](https://react.dev) front end built with [Vite](https://vite.dev). The window runs in Microsoft Edge WebView2, which Windows 10 and 11 already have. The build packs the DLL and the paks into the exe. The font is [Questrial](https://fonts.google.com/specimen/Questrial).
+- **The app:** updates itself from this repo's releases and checks each download against the SHA-256 that GitHub publishes. Built with [Tauri 2](https://tauri.app) with a Rust back end and a [React](https://react.dev) front end built with [Vite](https://vite.dev). The window runs in Microsoft Edge WebView2, which Windows 10 and 11 already have. The build packs the DLL and the paks into the exe. The font is [Questrial](https://fonts.google.com/specimen/Questrial).
 - **Thanks:** the layout of the battle data was first pointed out by the data files of [T8VFX](https://github.com/johvtsu/T8VFX) by johvtsu. This mod uses none of its code.
+
+## Why Windows warns
+
+Windows SmartScreen warns about every app that is not signed with a paid code-signing certificate and not yet downloaded by many people. PERFECT JFSR is not signed yet, so the box comes up. It does not mean a virus was found: it only means Windows does not know the publisher yet.
+
+To check the app yourself:
+
+- It comes only from this page's [releases](https://github.com/Frogsi/PERFECT_JFSR/releases). Do not run a copy from anywhere else.
+- Every release is built on GitHub's servers, not on a PC. You can also upload the exe to [VirusTotal](https://www.virustotal.com) before you run it.
+- It changes only the files listed in [How it works](#how-it-works), and **Uninstall** removes them.
 
 ## Good to know
 
