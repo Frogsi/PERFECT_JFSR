@@ -4,6 +4,8 @@ A cosmetic mod for Tekken 8. Hwoarang's **perfect** Just Frame Sky Rocket gets a
 
 https://github.com/user-attachments/assets/529bd1a1-2405-4ba9-8964-4fb8a87834c0
 
+https://github.com/user-attachments/assets/529bd1a1-2405-4ba9-8964-4fb8a87834c0
+
 ## Download
 
 Get **`ULTIMA_JFSR.exe`** from the [latest release](https://github.com/Frogsi/ULTIMA_JFSR/releases/latest).
