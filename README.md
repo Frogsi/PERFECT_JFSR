@@ -1,8 +1,8 @@
 # PERFECT JFSR
 
-A cosmetic mod for Tekken 8. Hwoarang's **perfect** Just Frame Sky Rocket gets a spark trail (blue, red or purple, on top of the game's own JF spark) and its own shout. Perfect means forward, exactly one frame of neutral, then down-forward + 4.
+A cosmetic mod for Tekken 8. Hwoarang's **perfect** Just Frame Sky Rocket gets a spark trail (blue, red or purple, on top of the game's own JF spark), the Tekken 7 shout and, if you want, a layered, louder spark sound. JF Flying Eagle and JF Lightning Halberd can get the trail and spark sound too. Perfect means forward, exactly one frame of neutral, then down-forward + 4. The app is in English, Spanish and Korean.
 
-https://github.com/user-attachments/assets/8dc62a5d-c16e-4af8-988a-66117b599c33
+https://github.com/user-attachments/assets/410880c8-7efe-44a2-b8c9-991fa31c3ffd
 
 ## Download
 
@@ -12,9 +12,11 @@ Get **`PERFECT_JFSR.exe`** from the [latest release](https://github.com/Frogsi/P
 
 1. Close Tekken 8.
 2. Run `PERFECT_JFSR.exe`. Windows shows a blue "Windows protected your PC" box: click **More info**, then **Run anyway**. See [Why Windows warns](#why-windows-warns).
-3. Check the settings:
-   - **Perfect JFSR only:** off gives every Just Frame Sky Rocket the effect.
-   - **Sound:** the custom shout. The play button lets you hear it first.
+3. Pick a language at the top right (English, Spanish or Korean), then check the settings:
+   - **Perfect JF Skyrocket:** off gives every Just Frame Sky Rocket the effect, voice and spark.
+   - **Voice:** the game's shout or the Tekken 7 shout. It plays on the JF Sky Rocket only. The speaker on each chip plays it first.
+   - **Spark:** the game's JF spark sound, or a layered one (Double, Loud, Heavy) on top of it. The speaker plays it first.
+   - **JF Flying Eagle, JF Lightning Halberd:** these moves get the same trail and spark sound.
 4. Click **Install**, then start Tekken 8.
 
 The app finds Tekken 8 in your Steam libraries. If it does not, click **Choose the game folder**.
@@ -30,7 +32,7 @@ The app installs four things into your Tekken 8 folder:
 | `xinput1_3.dll` | `Polaris\Binaries\Win64\` | the mod |
 | `JFSRNative.ini` | next to the DLL | the settings from the app |
 | `HwoJFSR_Boost_P\` | `Polaris\Content\Paks\Mods\` | the spark trails (blue, red, purple) |
-| `HwoJFSR_Voice_P\` | `Polaris\Content\Paks\Mods\` | the shout |
+| `HwoJFSR_Voice_P\` | `Polaris\Content\Paks\Mods\` | the shout and the spark sounds |
 
 Tekken 8 loads `xinput1_3.dll` from its own folder before the one in Windows. The mod's DLL passes every controller call on to the Windows DLL, so your controller works as before. It also starts the mod.
 
@@ -43,7 +45,9 @@ Each frame it reads four values for both fighters:
 - the battle frame counter
 - the directions and buttons the game read on that frame
 
-It keeps a short history of the inputs. When Hwoarang starts the Just Frame Sky Rocket (move 1834, first frame), the mod looks back through that history. Perfect means: df+4 came after exactly one frame of neutral, and forward came before the neutral. If the JF was perfect, the mod plays the trail on Hwoarang, plays the custom shout and stops the normal one. This works for both sides, so an opponent's perfect JFSR shows on your screen too.
+It keeps a short history of the inputs. When Hwoarang starts the Just Frame Sky Rocket (move 1834, first frame), the mod looks back through that history. Perfect means: df+4 came after exactly one frame of neutral, and forward came before the neutral. If the JF was perfect, the mod plays the trail on Hwoarang. With the Tekken 7 voice it also plays that shout and stops the normal one. With a layered spark sound picked, it plays that sound on the spark, on top of the game's own. This works for both sides, so an opponent's perfect JFSR shows on your screen too.
+
+JF Flying Eagle (moves 1611 and 1817) and JF Lightning Halberd (move 1858) have no perfect version, so they need no input check. With their switch on, the mod plays the trail and the spark sound from the first frame of the move, on the right foot for Flying Eagle and the left foot for Lightning Halberd. The voice stays on the JF Sky Rocket.
 
 The mod only reads the fight. It changes no move, input or frame data, and nothing the game sends online. It touches no game file. The effect and the sound play only on your PC.
 
