@@ -2,7 +2,9 @@
 
 A cosmetic mod for Tekken 8. Hwoarang's **perfect** Just Frame Sky Rocket gets a spark trail (blue, red or purple, on top of the game's own JF spark), the Tekken 7 shout and, if you want, a layered, louder spark sound. JF Flying Eagle and JF Lightning Halberd can get the trail and spark sound too. Perfect means forward, exactly one frame of neutral, then down-forward + 4. The app is in English, Spanish and Korean.
 
-https://github.com/user-attachments/assets/d4e18bfa-7f13-426c-86ed-320c91641911
+https://github.com/user-attachments/assets/ea47be4f-b5e5-44d2-be8b-d2b5c4bc8537
+
+https://github.com/user-attachments/assets/c59d97ee-5ce0-4369-a042-0205f38f9335
 
 ## Download
 
