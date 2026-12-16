@@ -19,22 +19,23 @@ Get **`PERFECT_JFSR.exe`** from the [latest release](https://github.com/Frogsi/P
    - **Voice:** the game's shout or the Tekken 7 shout. It plays on the JF Sky Rocket only. The speaker on each chip plays it first.
    - **Spark:** the game's JF spark sound, or a layered one (Double, Loud, Heavy) on top of it. The speaker plays it first.
    - **JF Flying Eagle, JF Lightning Halberd:** these moves get the same trail and spark sound.
-4. Click **Install**, then start Tekken 8.
+4. Click **Install**. A green banner shows when it is done. The app does not have to stay open: close it and start Tekken 8.
+
+Using a mod manager? Some, like Tekken Resource Hub Mod Manager, switch every new mod folder off. After installing, switch **PERFECT_JFSR_P** on there once. While it is off, the mod plays nothing in game, and the app shows an orange banner. The app also finds the mod when a manager keeps it in a folder of its own.
 
 The app finds Tekken 8 in your Steam libraries. If it does not, click **Choose the game folder**.
 
-The app updates itself when you open it, and then brings the installed mod up to date. To change a setting later, open the app and flip the switch. To remove the mod, close Tekken 8, open the app and click **Uninstall**.
+The app updates itself when you open it, and then brings the installed mod up to date. To change a setting later, open the app and flip the switch: it is saved at once and applies the next time Tekken 8 starts. To remove the mod, close Tekken 8, open the app and click **Uninstall**.
 
 ## How it works
 
-The app installs four things into your Tekken 8 folder:
+The app installs three things into your Tekken 8 folder:
 
 | File | Where | What |
 |---|---|---|
 | `xinput1_3.dll` | `Polaris\Binaries\Win64\` | the mod |
 | `JFSRNative.ini` | next to the DLL | the settings from the app |
-| `HwoJFSR_Boost_P\` | `Polaris\Content\Paks\Mods\` | the spark trails (blue, red, purple) |
-| `HwoJFSR_Voice_P\` | `Polaris\Content\Paks\Mods\` | the shout and the spark sounds |
+| `PERFECT_JFSR_P\` | `Polaris\Content\Paks\Mods\` | the spark trails (blue, red, purple), the shout and the spark sounds |
 
 Tekken 8 loads `xinput1_3.dll` from its own folder before the one in Windows. The mod's DLL passes every controller call on to the Windows DLL, so your controller works as before. It also starts the mod.
 
@@ -49,7 +50,7 @@ Each frame it reads four values for both fighters:
 
 It keeps a short history of the inputs. When Hwoarang starts the Just Frame Sky Rocket (move 1834, first frame), the mod looks back through that history. Perfect means: df+4 came after exactly one frame of neutral, and forward came before the neutral. If the JF was perfect, the mod plays the trail on Hwoarang. With the Tekken 7 voice it also plays that shout and stops the normal one. With a layered spark sound picked, it plays that sound on the spark, on top of the game's own. This works for both sides, so an opponent's perfect JFSR shows on your screen too.
 
-JF Flying Eagle (moves 1611 and 1817) and JF Lightning Halberd (move 1858) have no perfect version, so they need no input check. With their switch on, the mod plays the trail and the spark sound from the first frame of the move, on the right foot for Flying Eagle and the left foot for Lightning Halberd. The voice stays on the JF Sky Rocket.
+JF Flying Eagle (moves 1611 and 1817) and JF Lightning Halberd (move 1858) have no perfect version, so they need no input check. With their switch on, the mod plays the trail and the spark sound when the JF kick starts, on the right foot for Flying Eagle and the left foot for Lightning Halberd. It checks that the first kick of the string ran to its end, so a hit or block reaction that shares the move number does not set it off. The voice stays on the JF Sky Rocket.
 
 The mod only reads the fight. It changes no move, input or frame data, and nothing the game sends online. It touches no game file. The effect and the sound play only on your PC.
 
@@ -75,5 +76,6 @@ To check the app yourself:
 - Nothing else to install. Windows 10 and 11 already have what the app needs.
 - The effect plays only on your PC. The mod reads the fight and changes nothing the game sends.
 - If another mod uses `xinput1_3.dll`, remove that mod first. The app tells you.
+- The trail and sounds sit in one mod folder, `Content\Paks\Mods\PERFECT_JFSR_P`, so a mod manager shows the mod as one entry. If its paks are missing, the mod plays no trail and no custom sound, so it never plays a wrong one.
 - A Tekken 8 update can turn the mod off until a new release supports it.
 - You use this mod at your own risk.
