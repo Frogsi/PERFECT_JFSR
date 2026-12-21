@@ -1,6 +1,6 @@
 # PERFECT JFSR
 
-A cosmetic mod for Tekken 8. Hwoarang's **perfect** Just Frame Sky Rocket gets a spark trail (blue, red or purple, on top of the game's own JF spark), the Tekken 7 shout and, if you want, a layered, louder spark sound. JF Flying Eagle and JF Lightning Halberd can get the trail and spark sound too. Perfect means forward, exactly one frame of neutral, then down-forward + 4. The app is in English, Spanish and Korean.
+A blue spark mod for Hwoarang in Tekken 8. When Hwoarang lands a **perfect** Just Frame Sky Rocket, a blue spark trail plays on top of the game's own JF spark. If you want, he also gets the Tekken 7 shout and a layered, louder spark sound. You can switch the trail to red, purple, green, orange or rose, and give it to JF Flying Eagle and JF Lightning Halberd too. Perfect means forward, exactly one frame of neutral, then down-forward + 4. The app is in English, Spanish and Korean.
 
 https://github.com/user-attachments/assets/ea47be4f-b5e5-44d2-be8b-d2b5c4bc8537
 
@@ -17,7 +17,7 @@ Get **`PERFECT_JFSR.exe`** from the [latest release](https://github.com/Frogsi/P
 3. Pick a language at the top right (English, Spanish or Korean), then check the settings:
    - **Perfect JF Skyrocket:** off gives every Just Frame Sky Rocket the effect, voice and spark.
    - **Voice:** the game's shout or the Tekken 7 shout. It plays on the JF Sky Rocket only. The speaker on each chip plays it first.
-   - **Spark:** the game's JF spark sound, or a layered one (Double, Loud, Heavy) on top of it. The speaker plays it first.
+   - **Spark:** the game's JF spark sound, or a layered one (Clash, Burst, Break, Crackle, Shimmer) on top of it. The speaker plays it first.
    - **JF Flying Eagle, JF Lightning Halberd:** these moves get the same trail and spark sound.
 4. Click **Install**. A green banner shows when it is done. The app does not have to stay open: close it and start Tekken 8.
 
@@ -25,7 +25,7 @@ Using a mod manager? Some, like Tekken Resource Hub Mod Manager, switch every ne
 
 The app finds Tekken 8 in your Steam libraries. If it does not, click **Choose the game folder**.
 
-The app updates itself when you open it, and then brings the installed mod up to date. To change a setting later, open the app and flip the switch: it is saved at once and applies the next time Tekken 8 starts. To remove the mod, close Tekken 8, open the app and click **Uninstall**.
+The app updates itself when you open it, and then brings the installed mod up to date. After an update it shows once what is new. To change a setting later, open the app and flip the switch: it is saved at once and applies the next time Tekken 8 starts. To remove the mod, close Tekken 8, open the app and click **Uninstall**.
 
 ## How it works
 
@@ -35,11 +35,11 @@ The app installs three things into your Tekken 8 folder:
 |---|---|---|
 | `xinput1_3.dll` | `Polaris\Binaries\Win64\` | the mod |
 | `JFSRNative.ini` | next to the DLL | the settings from the app |
-| `PERFECT_JFSR_P\` | `Polaris\Content\Paks\Mods\` | the spark trails (blue, red, purple), the shout and the spark sounds |
+| `PERFECT_JFSR_P\` | `Polaris\Content\Paks\Mods\` | the spark trails (blue, red, purple, green, orange, rose), the shout and the spark sounds |
 
 Tekken 8 loads `xinput1_3.dll` from its own folder before the one in Windows. The mod's DLL passes every controller call on to the Windows DLL, so your controller works as before. It also starts the mod.
 
-On start, the mod checks the game version. On a version it does not know, it stays off. It finds the engine functions it needs by their byte patterns in the game's exe, and hooks one of them, `ProcessEvent`. That gives it one call per frame on the game's own thread.
+On start, the mod checks the game version. On a version it does not know, after a Tekken update, it watches the first seconds of the first match. If the fight data looks right, it turns on by itself; if not, it stays off until a new release. It finds the engine functions it needs by their byte patterns in the game's exe, and hooks one of them, `ProcessEvent`. That gives it one call per frame on the game's own thread.
 
 Each frame it reads four values for both fighters:
 
@@ -58,7 +58,7 @@ The mod only reads the fight. It changes no move, input or frame data, and nothi
 
 - **The mod:** C++17, built with MinGW-w64. [MinHook](https://github.com/TsudaKageyu/minhook) hooks `ProcessEvent`. The effect and sound play through the game's own Niagara and Wwise functions.
 - **The effect and the shout:** a Niagara system made in Unreal Engine with the [Polaris](https://github.com/a5tronomy/Polaris) project, packed as mod paks.
-- **The app:** updates itself from this repo's releases and checks each download against the SHA-256 that GitHub publishes. Built with [Tauri 2](https://tauri.app) with a Rust back end and a [React](https://react.dev) front end built with [Vite](https://vite.dev). The window runs in Microsoft Edge WebView2, which Windows 10 and 11 already have. The build packs the DLL and the paks into the exe. The font is [Questrial](https://fonts.google.com/specimen/Questrial).
+- **The app:** updates itself from this repo's releases and checks each download against the SHA-256 that GitHub publishes. Built with [Tauri 2](https://tauri.app) with a Rust back end and a [React](https://react.dev) front end built with [Vite](https://vite.dev). The window runs in Microsoft Edge WebView2, which Windows 10 and 11 already have. The build packs the DLL and the paks into the exe. The fonts are [Nanum Myeongjo](https://fonts.google.com/specimen/Nanum+Myeongjo) and [IBM Plex Sans KR](https://fonts.google.com/specimen/IBM+Plex+Sans+KR).
 - **Thanks:** the layout of the battle data was first pointed out by the data files of [T8VFX](https://github.com/johvtsu/T8VFX) by johvtsu. This mod uses none of its code.
 
 ## Why Windows warns
@@ -68,7 +68,7 @@ Windows SmartScreen warns about every app that is not signed with a paid code-si
 To check the app yourself:
 
 - It comes only from this page's [releases](https://github.com/Frogsi/PERFECT_JFSR/releases). Do not run a copy from anywhere else.
-- Every release is built on GitHub's servers, not on a PC. You can also upload the exe to [VirusTotal](https://www.virustotal.com) before you run it.
+- Every release is built from the project's source, and GitHub shows the SHA-256 of each exe. You can also upload the exe to [VirusTotal](https://www.virustotal.com) before you run it.
 - It changes only the files listed in [How it works](#how-it-works), and **Uninstall** removes them.
 
 ## Good to know
@@ -77,5 +77,5 @@ To check the app yourself:
 - The effect plays only on your PC. The mod reads the fight and changes nothing the game sends.
 - If another mod uses `xinput1_3.dll`, remove that mod first. The app tells you.
 - The trail and sounds sit in one mod folder, `Content\Paks\Mods\PERFECT_JFSR_P`, so a mod manager shows the mod as one entry. If its paks are missing, the mod plays no trail and no custom sound, so it never plays a wrong one.
-- A Tekken 8 update can turn the mod off until a new release supports it.
+- After a Tekken 8 update, the mod checks the game data in the first match and turns on by itself if it looks right. If it does not, it stays off until a new release supports the update.
 - You use this mod at your own risk.
