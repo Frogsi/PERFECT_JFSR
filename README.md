@@ -2,11 +2,11 @@
 
 A blue spark mod for Hwoarang in Tekken 8. When Hwoarang lands a **perfect** Just Frame Sky Rocket, a blue spark trail plays on top of the game's own JF spark. If you want, he also gets the Tekken 7 shout and a layered, louder spark sound.
 
-The trail comes in seven colors and three styles: Classic, Electric and Flare. The normal Just Frame Sky Rocket has its own color, so you see at once which one you hit. JF Flying Eagle and JF Lightning Halberd can look like either of the two.
+The trail comes in nine colors and three styles: Classic, Electric and Flare. The normal Just Frame Sky Rocket has its own color, so you see at once which one you hit. JF Flying Eagle and JF Lightning Halberd can look like either of the two.
 
 Perfect means forward, exactly one frame of neutral, then down-forward + 4. The app is in English, Spanish and Korean.
 
-https://github.com/user-attachments/assets/49c2410d-92e2-4adc-a2de-3051f46ae142
+https://github.com/user-attachments/assets/d62123c3-44db-4261-9bcf-2324df5840b0
 
 ## Download
 
