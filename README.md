@@ -2,11 +2,11 @@
 
 A blue spark mod for Hwoarang in Tekken 8. When Hwoarang lands a **perfect** Just Frame Sky Rocket, a blue spark trail plays on top of the game's own JF spark. If you want, he also gets the Tekken 7 shout and a layered, louder spark sound.
 
-The trail comes in nine colors and three styles: Classic, Electric and Flare. The normal Just Frame Sky Rocket has its own color, so you see at once which one you hit. JF Flying Eagle and JF Lightning Halberd can look like either of the two.
+The trail comes in nine colors and three styles: Default, Electric and Flare. The normal Just Frame Sky Rocket (JFSR) has a spark in its own color, so you see at once which one you hit. Four more moves can have the spark or the full trail: JF Flying Eagle (JFFE), JF Lightning Halberd (JFLH), the instant f,f,f+3 (iWR3) and the instant f,n,d,df+3 (iCD3). Each move has its own color, style and sounds.
 
 Perfect means forward, exactly one frame of neutral, then down-forward + 4. The app is in English, Spanish and Korean.
 
-https://github.com/user-attachments/assets/d62123c3-44db-4261-9bcf-2324df5840b0
+https://github.com/user-attachments/assets/38245a80-7580-495d-b1db-9409c969335c
 
 ## Download
 
@@ -16,20 +16,20 @@ Get **`PERFECT_JFSR.exe`** from the [latest release](https://github.com/Frogsi/P
 
 1. Close Tekken 8.
 2. Run `PERFECT_JFSR.exe`. Windows shows a blue "Windows protected your PC" box: click **More info**, then **Run anyway**. See [Why Windows warns](#why-windows-warns).
-3. Pick a language at the top right (English, Spanish or Korean), then check the settings:
-   - **Trail:** one color for the perfect JFSR and one for the normal JFSR. A click on a color plays its video. **Mix JFSR trails** shows the normal color below the perfect trail.
-   - **Style:** Classic is the trail alone. Electric adds blue crackling bursts, and Flare adds fiery ones. **Style on every JFSR** gives the normal JFSR a small version.
-   - **Voice:** the game's shout or the Tekken 7 shout. It plays only on a perfect JFSR. The speaker on each button plays it first.
-   - **Spark:** the game's JF spark sound, or a layered one (Clash, Burst, Break, Crackle, Shimmer) on top of it. The four buttons below pick the moves that play it.
-   - **Perfect JF Skyrocket:** off gives every Just Frame Sky Rocket the trail, style and sound of a perfect one.
-   - **JF Flying Eagle, JF Lightning Halberd:** on, they look like a perfect JFSR. Off, they look like a normal one.
+3. Pick a language at the top right (English, Spanish or Korean). Then click a move at the top and choose its settings. **All** sets every move at once. Each move button shows what is picked, and a video shows how it looks:
+   - **Looks like:** JFSR is the spark of a normal JFSR. Perfect is the full trail. iWR3 and iCD3 can also be Off. A perfect JFSR always has the trail.
+   - **Trail:** the color of the move.
+   - **Style:** Default is the trail or the spark alone. Electric adds blue crackling bursts, and Flare adds fiery ones.
+   - **Voice:** the game's shout or the Tekken 7 shout. iWR3 has a Tekken 7 shout of its own. JFFE and JFLH keep the game's voice, because Tekken 7 does not have these moves. The speaker on each button plays the sound first.
+   - **Spark:** the game's JF spark sound, or a layered one (Clash, Burst, Break, Crackle, Shimmer) on top of it.
+   - **Mix JFSR trails:** shows the color of the normal JFSR below the perfect trail.
 4. Click **Install**. A green banner shows when it is done. The app does not have to stay open: close it and start Tekken 8.
 
 Using a mod manager? Some, like Tekken Resource Hub Mod Manager, switch every new mod folder off. After installing, switch **PERFECT_JFSR_P** on there once. While it is off, the mod plays nothing in game, and the app shows an orange banner. The app also finds the mod when a manager keeps it in a folder of its own.
 
 The app finds Tekken 8 in your Steam libraries. If it does not, click **Choose the game folder**.
 
-The app updates itself when you open it, and then brings the installed mod up to date. After an update it shows once what is new. To change a setting later, open the app and flip the switch: it is saved at once and applies the next time Tekken 8 starts. To remove the mod, close Tekken 8, open the app and click **Uninstall**.
+The app updates itself when you open it, and then brings the installed mod up to date. After an update it shows once what is new. If you allow it, the app also checks for updates when Windows starts: it runs in the background, updates itself and the mod if there is a new version, and closes itself. It asks you once, and the switch at the bottom right changes it. If you update from v0.3.1 or older, iWR3 and iCD3 start with the look of your normal JFSR. To change a setting later, open the app and click it: it is saved at once and applies the next time Tekken 8 starts. To remove the mod, close Tekken 8, open the app and click **Uninstall**.
 
 ## How it works
 
@@ -39,7 +39,7 @@ The app installs three things into your Tekken 8 folder:
 |---|---|---|
 | `xinput1_3.dll` | `Polaris\Binaries\Win64\` | the mod |
 | `JFSRNative.ini` | next to the DLL | the settings from the app |
-| `PERFECT_JFSR_P\` | `Polaris\Content\Paks\Mods\` | the trails and sparks in every color and style, the shout and the spark sounds |
+| `PERFECT_JFSR_P\` | `Polaris\Content\Paks\Mods\` | the trails and sparks in every color and style, the shouts and the spark sounds |
 
 Tekken 8 loads `xinput1_3.dll` from its own folder before the one in Windows. The mod's DLL passes every controller call on to the Windows DLL, so your controller works as before. It also starts the mod.
 
@@ -52,9 +52,11 @@ Each frame it reads four values for both fighters:
 - the battle frame counter
 - the directions and buttons the game read on that frame
 
-It keeps a short history of the inputs. When Hwoarang starts the Just Frame Sky Rocket (move 1834, first frame), the mod looks back through that history. Perfect means: df+4 came after exactly one frame of neutral, and forward came before the neutral. If the JF was perfect, the mod plays the trail on Hwoarang. If not, it shows the game's JF spark in the color you picked. With the Tekken 7 voice it also plays that shout and stops the normal one. With a layered spark sound picked, it plays that sound on the spark, on top of the game's own. This works for both sides, so an opponent's perfect JFSR shows on your screen too.
+It keeps a short history of the inputs. When Hwoarang starts the Just Frame Sky Rocket (move 1834, first frame), the mod looks back through that history. Perfect means: df+4 came after exactly one frame of neutral, and forward came before the neutral. If the JF was perfect, the mod plays the trail on Hwoarang. If not, it shows the game's JF spark in the color you picked. With the Tekken 7 voice picked for the move, it also plays that shout and stops the normal one. With a layered spark sound picked, it plays that sound on the spark, on top of the game's own. This works for both sides, so an opponent's perfect JFSR shows on your screen too.
 
-JF Flying Eagle (moves 1611 and 1817) and JF Lightning Halberd (move 1858) have no perfect version, so they need no input check. With their switch on, the mod plays the trail when the JF kick starts, on the right foot for Flying Eagle and the left foot for Lightning Halberd. With it off, they show the spark in the color of the normal JFSR. It checks that the first kick of the string ran to its end, so a hit or block reaction that shares the move number does not set it off. The voice stays on the JF Sky Rocket.
+JF Flying Eagle (moves 1611 and 1817) and JF Lightning Halberd (move 1858) have no perfect version, so they need no input check. The mod plays the look you picked when the JF kick starts, on the right foot for Flying Eagle and the left foot for Lightning Halberd. It checks that the first kick of the string ran to its end, so a hit or block reaction that shares the move number does not set it off.
+
+The game gives f,f,f+3 and f,n,d,df+3 no spark, so the mod checks their timing. The iWR3 counts when 3 comes at most 7 frames after the start of the f,f dash, or when it is buffered after a heat dash or a heat engager. The iCD3 counts when 3 comes together with down-forward or on the first frame of the crouch dash.
 
 The mod only reads the fight. It changes no move, input or frame data, and nothing the game sends online. It touches no game file. The effect and the sound play only on your PC.
 
@@ -73,7 +75,7 @@ To check the app yourself:
 
 - It comes only from this page's [releases](https://github.com/Frogsi/PERFECT_JFSR/releases). Do not run a copy from anywhere else.
 - Every release is built from the project's source, and GitHub shows the SHA-256 of each exe. You can also upload the exe to [VirusTotal](https://www.virustotal.com) before you run it.
-- It changes only the files listed in [How it works](#how-it-works), and **Uninstall** removes them.
+- It changes only the files listed in [How it works](#how-it-works), and **Uninstall** removes them. If you allow the check when Windows starts, it also adds one startup entry for your Windows account. Turning the switch off or **Uninstall** removes it.
 
 ## Good to know
 
