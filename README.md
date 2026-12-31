@@ -2,11 +2,11 @@
 
 A blue spark mod for Hwoarang in Tekken 8. When Hwoarang lands a **perfect** Just Frame Sky Rocket, a blue spark trail plays on top of the game's own JF spark. If you want, he also gets the Tekken 7 shout and a layered, louder spark sound.
 
-The trail comes in nine colors and three styles: Default, Electric and Flare. The normal Just Frame Sky Rocket (JFSR) has a spark in its own color, so you see at once which one you hit. Four more moves can have the spark or the full trail: JF Flying Eagle (JFFE), JF Lightning Halberd (JFLH), the instant f,f,f+3 (iWR3) and the instant f,n,d,df+3 (iCD3). Each move has its own color, style and sounds.
+The trail comes in any color you pick, with nine presets, and in three styles: Default, Electric and Flare. The normal Just Frame Sky Rocket (JFSR) has a spark in its own color, so you see at once which one you hit. Four more moves can have the spark or the full trail: JF Flying Eagle (JFFE), JF Lightning Halberd (JFLH), the instant f,f,f+3 (iWR3) and the instant f,n,d,df+3 (iCD3). Each move has its own color, style and sounds.
 
 Perfect means forward, exactly one frame of neutral, then down-forward + 4. The app is in English, Spanish and Korean.
 
-https://github.com/user-attachments/assets/38245a80-7580-495d-b1db-9409c969335c
+https://github.com/user-attachments/assets/d62123c3-44db-4261-9bcf-2324df5840b0
 
 ## Download
 
@@ -18,7 +18,7 @@ Get **`PERFECT_JFSR.exe`** from the [latest release](https://github.com/Frogsi/P
 2. Run `PERFECT_JFSR.exe`. Windows shows a blue "Windows protected your PC" box: click **More info**, then **Run anyway**. See [Why Windows warns](#why-windows-warns).
 3. Pick a language at the top right (English, Spanish or Korean). Then click a move at the top and choose its settings. **All** sets every move at once. Each move button shows what is picked, and a video shows how it looks:
    - **Looks like:** JFSR is the spark of a normal JFSR. Perfect is the full trail. iWR3 and iCD3 can also be Off. A perfect JFSR always has the trail.
-   - **Trail:** the color of the move.
+   - **Trail:** the color of the move. Pick one of the nine presets, turn the color wheel or type a color code. **Save color** keeps up to 8 colors of your own.
    - **Style:** Default is the trail or the spark alone. Electric adds blue crackling bursts, and Flare adds fiery ones.
    - **Voice:** the game's shout or the Tekken 7 shout. iWR3 has a Tekken 7 shout of its own. JFFE and JFLH keep the game's voice, because Tekken 7 does not have these moves. The speaker on each button plays the sound first.
    - **Spark:** the game's JF spark sound, or a layered one (Clash, Burst, Break, Crackle, Shimmer) on top of it.
