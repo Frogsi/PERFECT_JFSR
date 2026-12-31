@@ -6,7 +6,7 @@ The trail comes in any color you pick, with nine presets, and in three styles: D
 
 Perfect means forward, exactly one frame of neutral, then down-forward + 4. The app is in English, Spanish and Korean.
 
-https://github.com/user-attachments/assets/d62123c3-44db-4261-9bcf-2324df5840b0
+https://github.com/user-attachments/assets/38245a80-7580-495d-b1db-9409c969335c
 
 ## Download
 
