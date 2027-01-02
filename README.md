@@ -8,6 +8,8 @@ Perfect means forward, exactly one frame of neutral, then down-forward + 4. The 
 
 https://github.com/user-attachments/assets/38245a80-7580-495d-b1db-9409c969335c
 
+https://github.com/user-attachments/assets/fa5b6f3b-6f99-448a-9153-19e2cb2a073b
+
 ## Download
 
 Get **`PERFECT_JFSR.exe`** from the [latest release](https://github.com/Frogsi/PERFECT_JFSR/releases/latest).
